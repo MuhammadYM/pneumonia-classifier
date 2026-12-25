@@ -38,12 +38,22 @@ The setup script will:
 - Extract the dataset to the `data` directory
 - Clean up temporary files
 
-## Dataset Structure
+## Dataset
 
-After running the setup script, your `data` directory will contain:
-- `train`: Training data split into pneumonia and normal categories
-- `test`: Test data split into pneumonia and normal categories
-- `val`: Validation data split into pneumonia and normal categories
+**Chest X-Ray Images (Pneumonia)** by Paul Mooney, on Kaggle:
+https://www.kaggle.com/paultimothymooney/chest-xray-pneumonia
+
+- Kaggle ID: `paultimothymooney/chest-xray-pneumonia`
+- Size: ~1.2 GB extracted, 5,856 JPEGs. Not in git (`data/` is ignored).
+- Get it: run `./setup.sh`, or `kaggle datasets download paultimothymooney/chest-xray-pneumonia` and unzip into `data/`
+
+| Split | NORMAL | PNEUMONIA |
+|---|---|---|
+| `data/train` | 1,341 | 3,875 |
+| `data/val` | 8 | 8 |
+| `data/test` | 234 | 390 |
+
+The trained model (`best_model.h5`, 148 MB) isn't in git either: over GitHub's file limit. Re-run `notebook.ipynb` to recreate it.
 
 ## Model Training
 
